@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOPJ-37 · Test 2 | Mojaru Math Champs Junior (class 6-8)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-specific tweaks */
+    .unlock-notice {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+    }
+    .unlock-notice .big-lock { font-size: 3rem; margin-bottom: 0.75rem; }
+    .answer-box table {
+      width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem;
+    }
+    .answer-box table th {
+      background: rgba(14,124,123,0.12); padding: 0.4rem 0.75rem;
+      text-align: left; font-weight: 700; color: var(--teal);
+      font-family: var(--font-main);
+    }
+    .answer-box table td {
+      padding: 0.35rem 0.75rem; border-bottom: 1px solid rgba(14,124,123,0.1);
+      font-family: var(--font-main);
+    }
+    .answer-box table tr:last-child td { border-bottom: none; }
+    .answer-box .final-ans {
+      background: var(--navy); color: var(--saffron-lt);
+      border-radius: 8px; padding: 0.5rem 1rem;
+      font-family: var(--font-mono); font-size: 1rem;
+      font-weight: 700; display: inline-block; margin-top: 0.5rem;
+    }
+    .ans-step-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem;
+    }
+    .ans-step-list li {
+      display: flex; gap: 0.5rem; align-items: flex-start; font-family: var(--font-main); font-size: 0.92rem;
+    }
+    .ans-step-list .step-num {
+      background: var(--teal); color: white; border-radius: 50%;
+      width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 700; flex-shrink: 0; margin-top: 0.15rem;
+      font-family: var(--font-mono);
+    }
+    .print-btn {
+      background: var(--parchment); border: 1.5px solid rgba(15,32,68,0.15);
+      color: var(--text-secondary); padding: 0.4rem 1rem;
+      border-radius: 100px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; font-family: var(--font-main);
+      transition: all var(--transition); margin-left: auto; display: block;
+    }
+    .print-btn:hover { background: var(--navy); color: white; }
+
+    .sub-questions {
+      list-style: none; display: flex; flex-direction: column; gap: 0.4rem;
+      margin: 0.75rem 0 0.75rem 2.5rem;
+    }
+    .optional-badge {
+      display: inline-block; background: var(--gold-lt); color: var(--gold);
+      font-size: 0.72rem; font-weight: 700; border-radius: 100px;
+      padding: 0.2rem 0.7rem; margin-top: 0.6rem; font-family: var(--font-main);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Site Header ─────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="logo">Mojaru <span>Olympiad</span></div>
+  <nav>
+    <a href="index.html">← সব পরীক্ষা</a>
+    <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট</button>
+  </nav>
+</header>
+
+<!-- ── Main ────────────────────────────────────────────────── -->
+<main class="page-container">
+
+  <!-- Exam Hero -->
+  <div class="exam-hero">
+    <div class="badge">📐 গণিত অলিম্পিয়াড প্রস্তুতি</div>
+    <h1>Mojaru Math Champs Junior (class 6-8) · Test 2</h1>
+    <div class="topic-tags">
+      <span class="topic-tag">📊 গড়</span>
+      <span class="topic-tag">⚖️ ভারযুক্ত গড়</span>
+      <span class="topic-tag">🔄 বিপরীত গড়</span>
+      <span class="topic-tag">👨‍👦 বয়স সংক্রান্ত সমস্যা</span>
+      <span class="topic-tag">📐 জ্যামিতিক গড়</span>
+      <span class="topic-tag">🏅 জুনিয়র স্তর</span>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="icon">📝</span> Test No: 02 · MOPJ-37</div>
+      <div class="meta-item"><span class="icon">⭐</span> পূর্ণমান: ২৫</div>
+      <div class="meta-item"><span class="icon">⏱️</span> সময়: ৮:৩৫ pm – ৯:১৫ pm</div>
+      <div class="meta-item"><span class="icon">📅</span> তারিখ: ১০-০৮-২০২৬</div>
+    </div>
+  </div>
+
+  <!-- Answer Lock Banner -->
+  <div class="answer-lock-banner" id="lockBanner">
+    <div class="lock-icon-wrap" id="lockIcon">🔒</div>
+    <div class="lock-text">
+      <h3 id="lockTitle">উত্তর এখনো লক আছে</h3>
+      <p id="lockDesc">১০ আগস্ট ২০২৬, রাত ১০:০০-এর পরে উত্তর স্বয়ংক্রিয়ভাবে প্রকাশিত হবে।</p>
+    </div>
+    <div class="countdown-display">
+      <div class="countdown-label">বাকি সময়</div>
+      <div class="countdown-time" id="countdown">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-card">
+    <h3>📋 পরীক্ষার্থীর তথ্য</h3>
+    <div class="student-info-grid">
+      <div class="info-field">
+        <label>নাম</label>
+        <input class="field-line" type="text" placeholder="তোমার নাম লেখো…" />
+      </div>
+      <div class="info-field">
+        <label>শ্রেণি</label>
+        <input class="field-line" type="text" placeholder="শ্রেণি" />
+      </div>
+      <div class="info-field">
+        <label>তারিখ</label>
+        <input class="field-line" type="text" value="১০-০৮-২০২৬" readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions-box">
+    <h3>📌 নির্দেশনা</h3>
+    <ol>
+      <li>ক অংশ-এর সবগুলো প্রশ্নের উত্তর দিতে হবে — মোট ৫ নম্বর।</li>
+      <li>খ অংশ থেকে যেকোনো ৪টি প্রশ্নের উত্তর দাও — মোট ২০ নম্বর।</li>
+      <li>কাজ দেখাও — শুধু উত্তর লিখলে নম্বর কাটা যাবে।</li>
+      <li>পরীক্ষা শেষ হওয়ার পর রাত ১০:০০-এর পরে উত্তর দেখতে পারবে।</li>
+    </ol>
+  </div>
+
+  <!-- ── Section 1: ক অংশ ──────────────────────────────────── -->
+  <div class="section-card">
+    <div class="section-title">ক অংশ — সংক্ষিপ্ত প্রশ্ন <span style="font-size:0.85rem;color:var(--text-muted);font-family:var(--font-main);font-weight:400;">[৫×১ = ৫ নম্বর]</span></div>
+
+    <!-- Q1 -->
+    <div class="question q-teal">
+      <div class="q-header">
+        <span class="q-number">১</span>
+        <p class="q-text">
+          ২৫টি ক্রমিক সংখ্যার মধ্যে ছোট সংখ্যাটি ৩৭ হলে, ক্রমিক সংখ্যাগুলোর গড় কত?
+        </p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-1"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-1">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>সংখ্যাগুলো: ৩৭, ৩৮, ৩৯, ..., পর্যন্ত ২৫টি সংখ্যা → শেষ সংখ্যা = <span class="math-step">37 + (25 − 1) = 61</span></span></li>
+            <li><span class="step-num">২</span><span>ক্রমিক সংখ্যার গড় = <span class="math-step">(প্রথম + শেষ) / 2 = (37 + 61) / 2</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: গড় = ৪৯</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question q-violet">
+      <div class="q-header">
+        <span class="q-number">২</span>
+        <p class="q-text">ভারযুক্ত গড় (Weighted Mean) নির্ণয়ের সূত্রটি লিখ।</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-2"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-2">
+          <div class="ans-label">✅ উত্তর</div>
+          <p>ভারযুক্ত গড় = <span class="math-step">Σ(wᵢ × xᵢ) / Σwᵢ</span></p>
+          <p>অর্থাৎ, প্রতিটি সংখ্যা (xᵢ) কে তার নিজস্ব ওজন/গুরুত্ব (wᵢ) দিয়ে গুণ করে যোগফলকে মোট ওজনের যোগফল দিয়ে ভাগ করতে হয়।</p>
+          <div class="final-ans">ভারযুক্ত গড় = Σ(w × x) / Σw</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question q-gold">
+      <div class="q-header">
+        <span class="q-number">৩</span>
+        <p class="q-text">কোন পরিস্থিতিতে সাধারণ গড়ের পরিবর্তে বিপরীত গড় (Harmonic Mean) ব্যবহার করা হয়?</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-3"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-3">
+          <div class="ans-label">✅ উত্তর</div>
+          <p>যখন কোনো রাশি হার/অনুপাত আকারে থাকে (যেমন — গতি, দাম প্রতি ইউনিট) এবং তুলনার মূল রাশিটি (যেমন দূরত্ব বা খরচ) সমান থাকে কিন্তু সময় বা পরিমাণ ভিন্ন হয়, তখন সাধারণ গড়ের বদলে বিপরীত গড় (Harmonic Mean) ব্যবহার করা হয়।</p>
+          <p>উদাহরণ: সমান দূরত্ব ভিন্ন ভিন্ন গতিতে অতিক্রম করলে গড় গতি বের করতে হারমোনিক মিন ব্যবহার করা হয়।</p>
+          <div class="final-ans">যখন সমান দূরত্ব/পরিমাণের জন্য ভিন্ন হার (rate) দেওয়া থাকে</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question q-rose">
+      <div class="q-header">
+        <span class="q-number">৪</span>
+        <p class="q-text">
+          ৫০টি সংখ্যার প্রতিটির সাথে রফিক ১০০ যোগ করল। তাহলে নতুন গড় পুরাতন গড়ের চেয়ে ৫০ বেশি হবে। উক্তিটি সত্য নাকি মিথ্যা?
+        </p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-4"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-4">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>প্রতিটি সংখ্যার সাথে একটি স্থির সংখ্যা (এখানে ১০০) যোগ করলে, নতুন গড় = পুরাতন গড় + সেই স্থির সংখ্যা</span></li>
+            <li><span class="step-num">২</span><span>তাই নতুন গড় পুরাতন গড়ের চেয়ে <span class="math-step">১০০</span> বেশি হবে, ৫০ নয়।</span></li>
+          </ul>
+          <div class="final-ans">উক্তিটি মিথ্যা — নতুন গড় ১০০ বেশি হবে</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question q-green">
+      <div class="q-header">
+        <span class="q-number">৫</span>
+        <p class="q-text">
+          ৩৪, ৪৬, ৩৫, ৫০, ৪০, ______, ৫২ এই সংখ্যাগুলোর গড় ৪৮। ফাঁকা ঘরে কত বসবে?
+        </p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-5"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-5">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>মোট সংখ্যা = ৭টি, গড় = ৪৮, তাই মোট যোগফল হতে হবে: <span class="math-step">48 × 7 = 336</span></span></li>
+            <li><span class="step-num">২</span><span>জানা সংখ্যাগুলোর যোগফল: <span class="math-step">34+46+35+50+40+52 = 257</span></span></li>
+            <li><span class="step-num">৩</span><span>ফাঁকা ঘরের সংখ্যা = <span class="math-step">336 − 257 = 79</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: ৭৯</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- ── Section 2: খ অংশ ─────────────────────────────────────── -->
+  <div class="section-card">
+    <div class="section-title">
+      খ অংশ — বড় প্রশ্ন <span style="font-size:0.85rem;color:var(--text-muted);font-family:var(--font-main);font-weight:400;">— যেকোনো ৪টি প্রশ্নের উত্তর দাও · [৫×৪ = ২০ নম্বর]</span>
+    </div>
+    <div class="optional-badge">✏️ যেকোনো ৪টি প্রশ্ন বাছাই করে লিখো</div>
+
+    <!-- Q1 -->
+    <div class="question q-teal" style="margin-top:1rem;">
+      <div class="q-header">
+        <span class="q-number">১</span>
+        <p class="q-text">
+          বিচ্যুতি নিয়মে (Short-cut/Deviation Method) নিম্নলিখিত সংখ্যাগুলোর গড় নির্ণয় করো:<br>
+          ২৪৩৪, ২৪০৬, ২৩৭৮, ২৩৯৮, ২৩৮৪, ২৪৪০, ২৩৯৫, ২৩৮৮, ২৪০২, ২৩৭৩
+        </p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-1"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-1">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>ধরি, ধারণকৃত গড় (Assumed Mean) <span class="math-step">A = 2400</span></span></li>
+            <li><span class="step-num">২</span><span>প্রতিটি সংখ্যার বিচ্যুতি (d = x − A): 34, 6, −22, −2, −16, 40, −5, −12, 2, −27</span></li>
+            <li><span class="step-num">৩</span><span>বিচ্যুতিগুলোর যোগফল: <span class="math-step">Σd = −2</span></span></li>
+            <li><span class="step-num">৪</span><span>গড় = <span class="math-step">A + Σd/n = 2400 + (−2)/10 = 2400 − 0.2</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: গড় = ২৩৯৯.৮</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question q-violet">
+      <div class="q-header">
+        <span class="q-number">২</span>
+        <p class="q-text">
+          আজমল পাইকারি বাজার থেকে ৪০ কেজি আম কিনল, যার ক্রয়মূল্য প্রতি কেজি ৬৫ টাকা। সে আমগুলো আকার অনুযায়ী তিনটি ঝুড়িতে ভাগ করল। ছোট আম ৩২ কেজি, মাঝারি আম ৫ কেজি এবং অবশিষ্ট আম বড় আকারের। ছোট আম প্রতি কেজি ৬০ টাকা, মাঝারি আম প্রতি কেজি ৯০ টাকা এবং বড় আম প্রতি কেজি ১১০ টাকা দরে বিক্রি করল। তার প্রতি কেজি আমে গড়ে কত টাকা লাভ বা ক্ষতি হলো?
+        </p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-2"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-2">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>মোট ক্রয়মূল্য: <span class="math-step">40 × 65 = 2600</span> টাকা</span></li>
+            <li><span class="step-num">২</span><span>বড় আমের পরিমাণ: <span class="math-step">40 − 32 − 5 = 3</span> কেজি</span></li>
+            <li><span class="step-num">৩</span><span>মোট বিক্রয়মূল্য: <span class="math-step">(32 × 60) + (5 × 90) + (3 × 110) = 1920 + 450 + 330 = 2700</span> টাকা</span></li>
+            <li><span class="step-num">৪</span><span>মোট লাভ: <span class="math-step">2700 − 2600 = 100</span> টাকা</span></li>
+            <li><span class="step-num">৫</span><span>প্রতি কেজিতে গড় লাভ: <span class="math-step">100 / 40 = 2.5</span> টাকা</span></li>
+          </ul>
+          <div class="final-ans">উত্তর: প্রতি কেজিতে গড়ে ২.৫ টাকা লাভ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question q-rose">
+      <div class="q-header">
+        <span class="q-number">৩</span>
+        <p class="q-text">
+          একজন পিতার বয়স তার পুত্রের বয়সের ৩ গুণ। ৮ বছর পর পিতা ও পুত্রের বয়সের গড় হবে ৩৪ বছর। বর্তমানে পিতা ও পুত্রের বয়স কত?
+        </p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-3"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-3">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>ধরি, বর্তমানে পুত্রের বয়স = S, পিতার বয়স = 3S</span></li>
+            <li><span class="step-num">২</span><span>৮ বছর পর গড় ৩৪ মানে যোগফল: <span class="math-step">(3S+8)+(S+8) = 34 × 2 = 68</span></span></li>
+            <li><span class="step-num">৩</span><span>সরল করলে: <span class="math-step">4S + 16 = 68 ⟹ 4S = 52 ⟹ S = 13</span></span></li>
+            <li><span class="step-num">৪</span><span>পিতার বয়স: <span class="math-step">3 × 13 = 39</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: পিতার বয়স ৩৯ বছর, পুত্রের বয়স ১৩ বছর</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question q-gold">
+      <div class="q-header">
+        <span class="q-number">৪</span>
+        <p class="q-text">
+          দুটি ধনাত্মক সংখ্যার সাধারণ গড় ১৫ এবং জ্যামিতিক গড় ৯। সংখ্যা দুটি নির্ণয় করো।
+        </p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-4"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-4">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>সাধারণ গড় ১৫ মানে: <span class="math-step">a + b = 30</span></span></li>
+            <li><span class="step-num">২</span><span>জ্যামিতিক গড় ৯ মানে: <span class="math-step">ab = 81</span></span></li>
+            <li><span class="step-num">৩</span><span>a, b হলো <span class="math-step">x² − 30x + 81 = 0</span> সমীকরণের মূল</span></li>
+            <li><span class="step-num">৪</span><span>নিশ্চায়ক: <span class="math-step">√(900 − 324) = √576 = 24</span>, তাই <span class="math-step">x = (30 ± 24)/2</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: সংখ্যা দুটি ২৭ এবং ৩</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question q-teal">
+      <div class="q-header">
+        <span class="q-number">৫</span>
+        <p class="q-text">
+          একটি ক্রিকেট দলের ১১ জন খেলোয়াড়ের গড় বয়স ২২ বছর। অধিনায়ককে বাদ দিলে বাকি ১০ জনের গড় বয়স হয় ২১ বছর। পরে জানা গেল, অধিনায়কের বয়স যা আগে জানা ছিলো তার থেকে আরো ৫ বছর বেশি। তাহলে দলের সঠিক গড় বয়স কত হবে?
+        </p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-5"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-5">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>১১ জনের মোট বয়স (পুরাতন তথ্য অনুযায়ী): <span class="math-step">22 × 11 = 242</span></span></li>
+            <li><span class="step-num">২</span><span>বাকি ১০ জনের মোট বয়স: <span class="math-step">21 × 10 = 210</span></span></li>
+            <li><span class="step-num">৩</span><span>পুরাতন হিসেবে অধিনায়কের বয়স: <span class="math-step">242 − 210 = 32</span></span></li>
+            <li><span class="step-num">৪</span><span>প্রকৃত (সংশোধিত) বয়স: <span class="math-step">32 + 5 = 37</span></span></li>
+            <li><span class="step-num">৫</span><span>নতুন মোট বয়স: <span class="math-step">210 + 37 = 247</span>, সঠিক গড়: <span class="math-step">247 / 11</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: সঠিক গড় বয়স = ২২⁵⁄₁₁ বছর (≈ ২২.৪৫ বছর)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question q-violet">
+      <div class="q-header">
+        <span class="q-number">৬</span>
+        <p class="q-text">
+          ৫ জন শিক্ষার্থীর গড় নম্বর ৬৪। তাদের মধ্যে ৪ জনের নম্বর যথাক্রমে ৫৫, ৬৮, ৭২ ও ৬১। পঞ্চম শিক্ষার্থীর নম্বর কত?
+        </p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-6"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-6">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>৫ জনের মোট নম্বর: <span class="math-step">64 × 5 = 320</span></span></li>
+            <li><span class="step-num">২</span><span>৪ জনের মোট নম্বর: <span class="math-step">55+68+72+61 = 256</span></span></li>
+            <li><span class="step-num">৩</span><span>৫ম শিক্ষার্থীর নম্বর: <span class="math-step">320 − 256 = 64</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: ৬৪ নম্বর</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Marks Distribution -->
+  <div class="section-card" style="animation-delay:0.4s">
+    <div class="section-title">নম্বর বিভাজন</div>
+    <table class="marks-table">
+      <thead><tr><th>প্রশ্ন</th><th>বিষয়</th><th>নম্বর</th></tr></thead>
+      <tbody>
+        <tr><td>১</td><td>ক্রমিক সংখ্যার গড়</td><td>১</td></tr>
+        <tr><td>২</td><td>ভারযুক্ত গড়ের সূত্র</td><td>১</td></tr>
+        <tr><td>৩</td><td>বিপরীত গড়ের ব্যবহার</td><td>১</td></tr>
+        <tr><td>৪</td><td>স্থির সংখ্যা যোগে গড় পরিবর্তন</td><td>১</td></tr>
+        <tr><td>৫</td><td>ফাঁকা ঘর নির্ণয়</td><td>১</td></tr>
+        <tr><td colspan="2">ক অংশ মোট</td><td>৫</td></tr>
+        <tr><td>১–৬</td><td>সৃজনশীল সমস্যা (যেকোনো ৪টি)</td><td>৪ × ৫ = ২০</td></tr>
+        <tr style="font-weight:700;"><td colspan="2">সর্বমোট</td><td>২৫</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p><strong>Mojaru Math Olympiad Prep</strong> · MOPJ-37 · Test 2 · জুনিয়র স্তর (Class 6-8)</p>
+  <p style="margin-top:0.3rem;font-size:0.8rem;">© ২০২৬ Mojaru · শিক্ষার্থীদের জন্য তৈরি</p>
+</footer>
+
+<!-- ── Countdown + Answer Reveal Script ─────────────────────── -->
+<script>
+  // Unlock date/time: 10 August 2026, 10:00 PM Bangladesh Time (UTC+6)
+  const UNLOCK_DATE = new Date('2026-08-10T22:00:00+06:00');
+
+  const lockBanner     = document.getElementById('lockBanner');
+  const lockIcon       = document.getElementById('lockIcon');
+  const lockTitle      = document.getElementById('lockTitle');
+  const lockDesc       = document.getElementById('lockDesc');
+  const countdownEl    = document.getElementById('countdown');
+
+  const answerIds = ['1','2','3','4','5','s2-1','s2-2','s2-3','s2-4','s2-5','s2-6'];
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function revealAllAnswers() {
+    answerIds.forEach(id => {
+      const lockEl = document.getElementById(`lock-${id}`);
+      const ansEl  = document.getElementById(`ans-${id}`);
+      if (lockEl) lockEl.style.display = 'none';
+      if (ansEl)  ansEl.classList.add('visible');
+    });
+  }
+
+  function updateCountdown() {
+    const now  = new Date();
+    const diff = UNLOCK_DATE - now;
+
+    if (diff <= 0) {
+      countdownEl.textContent = '✅ খোলা হয়েছে';
+      lockBanner.classList.add('unlocked');
+      lockIcon.textContent  = '🔓';
+      lockTitle.textContent = 'উত্তর প্রকাশিত হয়েছে!';
+      lockDesc.textContent  = '১০ আগস্ট ২০২৬, রাত ১০:০০-এর পরে উত্তর খোলা হয়েছে।';
+      document.querySelector('.countdown-display').style.background = 'rgba(255,255,255,0.15)';
+      revealAllAnswers();
+      clearInterval(timer);
+      return;
+    }
+
+    const hours   = Math.floor(diff / 3_600_000);
+    const minutes = Math.floor((diff % 3_600_000) / 60_000);
+    const seconds = Math.floor((diff % 60_000) / 1_000);
+
+    if (hours >= 24) {
+      const days = Math.floor(hours / 24);
+      const hrs  = hours % 24;
+      countdownEl.textContent = `${days}d ${pad(hrs)}:${pad(minutes)}:${pad(seconds)}`;
+    } else {
+      countdownEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+  }
+
+  updateCountdown();
+  const timer = setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
