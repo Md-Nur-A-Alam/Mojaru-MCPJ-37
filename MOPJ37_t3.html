@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOPJ-37 · Test 3 | Mojaru Math Champs Junior (class 6-8)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-specific tweaks */
+    .unlock-notice {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+    }
+    .unlock-notice .big-lock { font-size: 3rem; margin-bottom: 0.75rem; }
+    .answer-box table {
+      width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem;
+    }
+    .answer-box table th {
+      background: rgba(14,124,123,0.12); padding: 0.4rem 0.75rem;
+      text-align: left; font-weight: 700; color: var(--teal);
+      font-family: var(--font-main);
+    }
+    .answer-box table td {
+      padding: 0.35rem 0.75rem; border-bottom: 1px solid rgba(14,124,123,0.1);
+      font-family: var(--font-main);
+    }
+    .answer-box table tr:last-child td { border-bottom: none; }
+    .answer-box .final-ans {
+      background: var(--navy); color: var(--saffron-lt);
+      border-radius: 8px; padding: 0.5rem 1rem;
+      font-family: var(--font-mono); font-size: 1rem;
+      font-weight: 700; display: inline-block; margin-top: 0.5rem;
+    }
+    .ans-step-list {
+      list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem;
+    }
+    .ans-step-list li {
+      display: flex; gap: 0.5rem; align-items: flex-start; font-family: var(--font-main); font-size: 0.92rem;
+    }
+    .ans-step-list .step-num {
+      background: var(--teal); color: white; border-radius: 50%;
+      width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 700; flex-shrink: 0; margin-top: 0.15rem;
+      font-family: var(--font-mono);
+    }
+    .print-btn {
+      background: var(--parchment); border: 1.5px solid rgba(15,32,68,0.15);
+      color: var(--text-secondary); padding: 0.4rem 1rem;
+      border-radius: 100px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; font-family: var(--font-main);
+      transition: all var(--transition); margin-left: auto; display: block;
+    }
+    .print-btn:hover { background: var(--navy); color: white; }
+
+    .sub-questions {
+      list-style: none; display: flex; flex-direction: column; gap: 0.4rem;
+      margin: 0.75rem 0 0.75rem 2.5rem;
+    }
+    .optional-badge {
+      display: inline-block; background: var(--gold-lt); color: var(--gold);
+      font-size: 0.72rem; font-weight: 700; border-radius: 100px;
+      padding: 0.2rem 0.7rem; margin-top: 0.6rem; font-family: var(--font-main);
+    }
+
+    /* Pattern-figure display (Q4, short section) */
+    .figure-row {
+      display: flex; align-items: center; gap: 0.6rem; margin: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+    .figure-box {
+      width: 84px; height: 84px; border: 1.5px solid rgba(15,32,68,0.2);
+      border-radius: 10px; background: #fff; flex-shrink: 0;
+    }
+    .figure-arrow {
+      font-size: 1.4rem; color: var(--text-muted); flex-shrink: 0;
+    }
+    .figure-qmark {
+      display: flex; align-items: center; justify-content: center;
+      width: 84px; height: 84px; border: 1.5px dashed rgba(15,32,68,0.4);
+      border-radius: 10px; font-size: 2rem; font-weight: 800;
+      color: var(--teal); font-family: var(--font-mono); flex-shrink: 0;
+    }
+    .figure-caption {
+      font-family: var(--font-main); font-size: 0.8rem; color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .figure-answer-wrap { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- ── Site Header ─────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="logo">Mojaru <span>Olympiad</span></div>
+  <nav>
+    <a href="index.html">← সব পরীক্ষা</a>
+    <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট</button>
+  </nav>
+</header>
+
+<!-- ── Main ────────────────────────────────────────────────── -->
+<main class="page-container">
+
+  <!-- Exam Hero -->
+  <div class="exam-hero">
+    <div class="badge">📐 গণিত অলিম্পিয়াড প্রস্তুতি</div>
+    <h1>Mojaru Math Champs Junior (class 6-8) · Test 3</h1>
+    <div class="topic-tags">
+      <span class="topic-tag">📈 সমান্তর ধারা (AP)</span>
+      <span class="topic-tag">📉 গুণোত্তর ধারা (GP)</span>
+      <span class="topic-tag">♾️ অসীম ধারা</span>
+      <span class="topic-tag">🧮 স্পেশাল ধারা</span>
+      <span class="topic-tag">🧩 প্যাটার্ন যুক্তি</span>
+      <span class="topic-tag">🏅 জুনিয়র স্তর</span>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="icon">📝</span> Test No: 03 · MOPJ-37</div>
+      <div class="meta-item"><span class="icon">⭐</span> পূর্ণমান: ২৫</div>
+      <div class="meta-item"><span class="icon">📚</span> বিষয়: ধারা (Series)</div>
+      <div class="meta-item"><span class="icon">📅</span> তারিখ: ০৯-০৯-২০২৬</div>
+    </div>
+  </div>
+
+  <!-- Answer Lock Banner -->
+  <div class="answer-lock-banner" id="lockBanner">
+    <div class="lock-icon-wrap" id="lockIcon">🔒</div>
+    <div class="lock-text">
+      <h3 id="lockTitle">উত্তর এখনো লক আছে</h3>
+      <p id="lockDesc">৯ সেপ্টেম্বর ২০২৬, রাত ১০:০০-এর পরে উত্তর স্বয়ংক্রিয়ভাবে প্রকাশিত হবে।</p>
+    </div>
+    <div class="countdown-display">
+      <div class="countdown-label">বাকি সময়</div>
+      <div class="countdown-time" id="countdown">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- Student Info -->
+  <div class="student-card">
+    <h3>📋 পরীক্ষার্থীর তথ্য</h3>
+    <div class="student-info-grid">
+      <div class="info-field">
+        <label>নাম</label>
+        <input class="field-line" type="text" placeholder="তোমার নাম লেখো…" />
+      </div>
+      <div class="info-field">
+        <label>শ্রেণি</label>
+        <input class="field-line" type="text" placeholder="শ্রেণি" />
+      </div>
+      <div class="info-field">
+        <label>তারিখ</label>
+        <input class="field-line" type="text" value="০৯-০৯-২০২৬" readonly />
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions-box">
+    <h3>📌 নির্দেশনা</h3>
+    <ol>
+      <li>ক অংশ-এর সবগুলো প্রশ্নের উত্তর দিতে হবে — মোট ৫ নম্বর।</li>
+      <li>খ অংশ থেকে যেকোনো ৪টি প্রশ্নের উত্তর দাও — মোট ২০ নম্বর।</li>
+      <li>কাজ দেখাও — শুধু উত্তর লিখলে নম্বর কাটা যাবে।</li>
+      <li>পরীক্ষা শেষ হওয়ার পর রাত ১০:০০-এর পরে উত্তর দেখতে পারবে।</li>
+    </ol>
+  </div>
+
+  <!-- ── Section 1: ক অংশ ──────────────────────────────────── -->
+  <div class="section-card">
+    <div class="section-title">ক অংশ — সংক্ষিপ্ত প্রশ্ন <span style="font-size:0.85rem;color:var(--text-muted);font-family:var(--font-main);font-weight:400;">[৫×১ = ৫ নম্বর]</span></div>
+
+    <!-- Q1 -->
+    <div class="question q-teal">
+      <div class="q-header">
+        <span class="q-number">১</span>
+        <p class="q-text">2, 5, 8, 11, ... সমান্তর ধারার ১২তম পদ কত?</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-1"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-1">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>প্রথম পদ <span class="math-step">a = 2</span>, সাধারণ অন্তর <span class="math-step">d = 5 − 2 = 3</span></span></li>
+            <li><span class="step-num">২</span><span>n তম পদ: <span class="math-step">aₙ = a + (n − 1)d</span></span></li>
+            <li><span class="step-num">৩</span><span>১২তম পদ: <span class="math-step">a₁₂ = 2 + (12 − 1) × 3 = 2 + 33</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: ১২তম পদ = ৩৫</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question q-violet">
+      <div class="q-header">
+        <span class="q-number">২</span>
+        <p class="q-text">একটি গুণোত্তর ধারার প্রথম পদ a = 3 এবং সাধারণ অনুপাত r = 2 হলে, ধারাটির প্রথম ৪টি পদ নির্ণয় কর।</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-2"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-2">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>n তম পদ: <span class="math-step">aₙ = a · rⁿ⁻¹</span></span></li>
+            <li><span class="step-num">২</span><span>১ম পদ = ৩; ২য় পদ = <span class="math-step">3 × 2 = 6</span></span></li>
+            <li><span class="step-num">৩</span><span>৩য় পদ = <span class="math-step">6 × 2 = 12</span>; ৪র্থ পদ = <span class="math-step">12 × 2 = 24</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: ৩, ৬, ১২, ২৪</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question q-gold">
+      <div class="q-header">
+        <span class="q-number">৩</span>
+        <p class="q-text">প্রথম ১০টি স্বাভাবিক সংখ্যার সমষ্টি বের কর।</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-3"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-3">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>সূত্র: <span class="math-step">Sₙ = n(n + 1)/2</span></span></li>
+            <li><span class="step-num">২</span><span>এখানে n = 10, তাই: <span class="math-step">S₁₀ = 10 × 11 / 2 = 110 / 2</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: সমষ্টি = ৫৫</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question q-rose">
+      <div class="q-header">
+        <span class="q-number">৪</span>
+        <p class="q-text">প্রশ্ন চিহ্নিত স্থানে কোনটি হবে?</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+
+      <div class="figure-row">
+        <svg class="figure-box" viewBox="0 0 140 140">
+          <rect x="35" y="35" width="70" height="70" fill="none" stroke="var(--navy)" stroke-width="3"/>
+          <rect x="93" y="23" width="24" height="24" fill="var(--navy)"/>
+          <circle cx="20" cy="70" r="7" fill="var(--navy)"/>
+          <circle cx="120" cy="70" r="7" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+        </svg>
+        <span class="figure-arrow">→</span>
+        <svg class="figure-box" viewBox="0 0 140 140">
+          <polygon points="70,20 120,70 70,120 20,70" fill="none" stroke="var(--navy)" stroke-width="3"/>
+          <polygon points="132,70 120,58 108,70 120,82" fill="var(--navy)"/>
+          <circle cx="104" cy="36" r="7" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+          <circle cx="36" cy="104" r="7" fill="var(--navy)"/>
+        </svg>
+        <span class="figure-arrow">→</span>
+        <svg class="figure-box" viewBox="0 0 140 140">
+          <rect x="35" y="35" width="70" height="70" fill="none" stroke="var(--navy)" stroke-width="3"/>
+          <rect x="93" y="93" width="24" height="24" fill="var(--navy)"/>
+          <circle cx="70" cy="20" r="7" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+          <circle cx="70" cy="120" r="7" fill="var(--navy)"/>
+        </svg>
+        <span class="figure-arrow">→</span>
+        <svg class="figure-box" viewBox="0 0 140 140">
+          <polygon points="70,20 120,70 70,120 20,70" fill="none" stroke="var(--navy)" stroke-width="3"/>
+          <polygon points="82,120 70,108 58,120 70,132" fill="var(--navy)"/>
+          <circle cx="36" cy="36" r="7" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+          <circle cx="104" cy="104" r="7" fill="var(--navy)"/>
+        </svg>
+        <span class="figure-arrow">→</span>
+        <div class="figure-qmark">?</div>
+      </div>
+
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-4"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-4">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>আকৃতিগুলো পালা করে বর্গ ও রম্বস (square, diamond, square, diamond, ...) — তাই পরেরটি হবে একটি <b>বর্গ</b>।</span></li>
+            <li><span class="step-num">২</span><span>কালো (filled) আকৃতিটি প্রতি ধাপে ঘড়ির কাঁটার দিকে ৪৫° করে ঘুরছে: উপরে-ডানে কোণ → ডানে → নিচে-ডানে কোণ → নিচে → পরেরবার নিচে-বামে কোণ।</span></li>
+            <li><span class="step-num">৩</span><span>ফাঁকা বৃত্ত (○) ও কালো বিন্দু (●) প্রতি ধাপে ঘড়ির উল্টো দিকে ৪৫° করে ঘুরছে, এবং তারা সবসময় শেপের বিপরীত পাশে (১৮০° ব্যবধানে) থাকে।</span></li>
+            <li><span class="step-num">৪</span><span>এই নিয়ম অনুসরণ করলে ৫ম চিত্রে: কালো বর্গ থাকবে নিচে-বামে কোণে, ফাঁকা বৃত্ত থাকবে বামে, আর কালো বিন্দু থাকবে ডানে।</span></li>
+          </ul>
+          <div class="figure-answer-wrap">
+            <svg class="figure-box" viewBox="0 0 140 140">
+              <rect x="35" y="35" width="70" height="70" fill="none" stroke="var(--navy)" stroke-width="3"/>
+              <rect x="23" y="93" width="24" height="24" fill="var(--navy)"/>
+              <circle cx="20" cy="70" r="7" fill="#fff" stroke="var(--navy)" stroke-width="2.5"/>
+              <circle cx="120" cy="70" r="7" fill="var(--navy)"/>
+            </svg>
+            <div class="final-ans">উত্তর: বর্গটি — কালো বর্গ নিচে-বামে কোণে, বৃত্ত বামে ও বিন্দু ডানে</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question q-green">
+      <div class="q-header">
+        <span class="q-number">৫</span>
+        <p class="q-text">1² + 2² + 3² + ... + n² স্পেশাল ধারার সূত্র ব্যবহার করে প্রথম ৫টি স্বাভাবিক সংখ্যার বর্গের সমষ্টি নির্ণয় কর।</p>
+        <span class="q-marks">১ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-5"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-5">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>সূত্র: <span class="math-step">Σn² = n(n + 1)(2n + 1)/6</span></span></li>
+            <li><span class="step-num">২</span><span>n = 5 বসিয়ে: <span class="math-step">5 × 6 × 11 / 6 = 330 / 6</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: ১² + ২² + ৩² + ৪² + ৫² = ৫৫</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- ── Section 2: খ অংশ ─────────────────────────────────────── -->
+  <div class="section-card">
+    <div class="section-title">
+      খ অংশ — বড় প্রশ্ন <span style="font-size:0.85rem;color:var(--text-muted);font-family:var(--font-main);font-weight:400;">— যেকোনো ৪টি প্রশ্নের উত্তর দাও · [৫×৪ = ২০ নম্বর]</span>
+    </div>
+    <div class="optional-badge">✏️ যেকোনো ৪টি প্রশ্ন বাছাই করে লিখো</div>
+
+    <!-- Q1 -->
+    <div class="question q-teal" style="margin-top:1rem;">
+      <div class="q-header">
+        <span class="q-number">১</span>
+        <p class="q-text">কোনো সমান্তর ধারার 12-তম পদ 42 হলে, ধারাটির প্রথম ২৩ টি পদের যোগফল কত? সম্পূর্ণ কারণসহ দেখাও।</p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-1"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-1">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>ধরি, প্রথম পদ a, সাধারণ অন্তর d। ১২তম পদ: <span class="math-step">a₁₂ = a + 11d = 42</span></span></li>
+            <li><span class="step-num">২</span><span>n পদের সমষ্টির সূত্র: <span class="math-step">Sₙ = n/2 × [2a + (n − 1)d]</span></span></li>
+            <li><span class="step-num">৩</span><span>n = 23 বসিয়ে: <span class="math-step">S₂₃ = 23/2 × [2a + 22d] = 23 × (a + 11d)</span></span></li>
+            <li><span class="step-num">৪</span><span>যেহেতু <span class="math-step">a + 11d = a₁₂ = 42</span> (২৩টি পদের মধ্যপদই হলো ১২তম পদ), তাই: <span class="math-step">S₂₃ = 23 × 42</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: প্রথম ২৩টি পদের সমষ্টি = ৯৬৬</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question q-violet">
+      <div class="q-header">
+        <span class="q-number">২</span>
+        <p class="q-text">একটি গুণোত্তর ধারার প্রথম পদ a, সাধারণ অনুপাত r হলে, ধারাটির ৪র্থ পদ ২৪ এবং ৭ম পদ ১৯২ হলে প্রথম পদ a, সাধারণ অনুপাত r এর মান কত?</p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-2"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-2">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>৪র্থ পদ: <span class="math-step">ar³ = 24</span>; ৭ম পদ: <span class="math-step">ar⁶ = 192</span></span></li>
+            <li><span class="step-num">২</span><span>ভাগ করে: <span class="math-step">ar⁶ / ar³ = r³ = 192/24 = 8</span></span></li>
+            <li><span class="step-num">৩</span><span>তাই <span class="math-step">r = 2</span>। এখন <span class="math-step">ar³ = 24</span>-এ বসিয়ে: <span class="math-step">a × 8 = 24 ⟹ a = 3</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: a = ৩, r = ২</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question q-gold">
+      <div class="q-header">
+        <span class="q-number">৩</span>
+        <p class="q-text">একটি ধারা ৮+৯+১১+১৪+১৮+২৩+২৯+... এই ধারার প্রথম ৩০টি পদের যোগফল নির্ণয় করো।</p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-3"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-3">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>পাশাপাশি পদের অন্তর: <span class="math-step">9−8=1, 11−9=2, 14−11=3, 18−14=4, 23−18=5, 29−23=6, ...</span> — অন্তরগুলো নিজেই ১,২,৩,...-এর সমান্তর ধারা গঠন করে।</span></li>
+            <li><span class="step-num">২</span><span>তাই n তম পদ: <span class="math-step">aₙ = 8 + [1+2+...+(n−1)] = 8 + n(n−1)/2</span></span></li>
+            <li><span class="step-num">৩</span><span>প্রথম ৩০ পদের সমষ্টি: <span class="math-step">S₃₀ = Σaₙ = 30×8 + ½·Σ(n² − n)</span>, n = 1 থেকে 30 পর্যন্ত</span></li>
+            <li><span class="step-num">৪</span><span><span class="math-step">Σn = 30×31/2 = 465</span>, <span class="math-step">Σn² = 30×31×61/6 = 9455</span></span></li>
+            <li><span class="step-num">৫</span><span><span class="math-step">½×(9455 − 465) = ½×8990 = 4495</span>, তাই <span class="math-step">S₃₀ = 240 + 4495</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: প্রথম ৩০টি পদের সমষ্টি = ৪৭৩৫</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question q-rose">
+      <div class="q-header">
+        <span class="q-number">৪</span>
+        <p class="q-text">একটি গুণোত্তর ধারা ১৯৮+৬৬+২২+২২/৩+২২/৯+...এর অসীমতক সমষ্টি কত?</p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-4"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-4">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>সাধারণ অনুপাত: <span class="math-step">r = 66/198 = 1/3</span> (যাচাই: <span class="math-step">22/66 = 1/3</span>, <span class="math-step">(22/3)/22 = 1/3</span>)</span></li>
+            <li><span class="step-num">২</span><span>যেহেতু <span class="math-step">|r| &lt; 1</span>, অসীম গুণোত্তর ধারার সমষ্টি: <span class="math-step">S∞ = a/(1 − r)</span></span></li>
+            <li><span class="step-num">৩</span><span><span class="math-step">S∞ = 198/(1 − 1/3) = 198/(2/3) = 198 × 3/2</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: অসীম সমষ্টি = ২৯৭</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question q-green">
+      <div class="q-header">
+        <span class="q-number">৫</span>
+        <p class="q-text">একটি স্পেশাল ধারা: 1·2 + 2·3 + 3·4 + ... এর সাধারণ পদ নির্ণয় কর এবং এর সাহায্যে ধারাটির প্রথম n সংখ্যক পদের সমষ্টি বের কর।</p>
+        <span class="q-marks">৫ নম্বর</span>
+      </div>
+      <div class="answer-section">
+        <div class="unlock-notice" id="lock-s2-5"><div class="big-lock">🔒</div>উত্তর রাত ১০:০০-এর পর প্রকাশিত হবে</div>
+        <div class="answer-box" id="ans-s2-5">
+          <div class="ans-label">✅ উত্তর</div>
+          <ul class="ans-step-list">
+            <li><span class="step-num">১</span><span>প্রতিটি পদ পরপর দুই সংখ্যার গুণফল, তাই সাধারণ পদ: <span class="math-step">Tₙ = n(n + 1)</span></span></li>
+            <li><span class="step-num">২</span><span>সমষ্টি: <span class="math-step">Sₙ = ΣTₙ = Σn² + Σn = n(n+1)(2n+1)/6 + n(n+1)/2</span></span></li>
+            <li><span class="step-num">৩</span><span>সাধারণ গুণনীয়ক <span class="math-step">n(n+1)</span> বের করে: <span class="math-step">Sₙ = n(n+1) × [(2n+1)/6 + 1/2] = n(n+1)(2n+4)/6</span></span></li>
+            <li><span class="step-num">৪</span><span>সরল করে: <span class="math-step">Sₙ = n(n+1) × 2(n+2)/6 = n(n+1)(n+2)/3</span></span></li>
+          </ul>
+          <div class="final-ans">উত্তর: Tₙ = n(n + 1); Sₙ = n(n + 1)(n + 2)/3</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Marks Distribution -->
+  <div class="section-card" style="animation-delay:0.4s">
+    <div class="section-title">নম্বর বিভাজন</div>
+    <table class="marks-table">
+      <thead><tr><th>প্রশ্ন</th><th>বিষয়</th><th>নম্বর</th></tr></thead>
+      <tbody>
+        <tr><td>১</td><td>সমান্তর ধারার nতম পদ</td><td>১</td></tr>
+        <tr><td>২</td><td>গুণোত্তর ধারার পদ নির্ণয়</td><td>১</td></tr>
+        <tr><td>৩</td><td>স্বাভাবিক সংখ্যার সমষ্টি</td><td>১</td></tr>
+        <tr><td>৪</td><td>প্যাটার্ন যুক্তি (ধারাবাহিক আকৃতি)</td><td>১</td></tr>
+        <tr><td>৫</td><td>বর্গ সংখ্যার সমষ্টি (স্পেশাল ধারা)</td><td>১</td></tr>
+        <tr><td colspan="2">ক অংশ মোট</td><td>৫</td></tr>
+        <tr><td>১–৫</td><td>ধারা সংক্রান্ত সৃজনশীল সমস্যা (যেকোনো ৪টি)</td><td>৪ × ৫ = ২০</td></tr>
+        <tr style="font-weight:700;"><td colspan="2">সর্বমোট</td><td>২৫</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p><strong>Mojaru Math Olympiad Prep</strong> · MOPJ-37 · Test 3 · জুনিয়র স্তর (Class 6-8)</p>
+  <p style="margin-top:0.3rem;font-size:0.8rem;">© ২০২৬ Mojaru · শিক্ষার্থীদের জন্য তৈরি</p>
+</footer>
+
+<!-- ── Countdown + Answer Reveal Script ─────────────────────── -->
+<script>
+  // Unlock date/time: 9 September 2026, 10:00 PM Bangladesh Time (UTC+6)
+  const UNLOCK_DATE = new Date('2026-09-09T22:00:00+06:00');
+
+  const lockBanner     = document.getElementById('lockBanner');
+  const lockIcon       = document.getElementById('lockIcon');
+  const lockTitle      = document.getElementById('lockTitle');
+  const lockDesc       = document.getElementById('lockDesc');
+  const countdownEl    = document.getElementById('countdown');
+
+  const answerIds = ['1','2','3','4','5','s2-1','s2-2','s2-3','s2-4','s2-5'];
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function revealAllAnswers() {
+    answerIds.forEach(id => {
+      const lockEl = document.getElementById(`lock-${id}`);
+      const ansEl  = document.getElementById(`ans-${id}`);
+      if (lockEl) lockEl.style.display = 'none';
+      if (ansEl)  ansEl.classList.add('visible');
+    });
+  }
+
+  function updateCountdown() {
+    const now  = new Date();
+    const diff = UNLOCK_DATE - now;
+
+    if (diff <= 0) {
+      countdownEl.textContent = '✅ খোলা হয়েছে';
+      lockBanner.classList.add('unlocked');
+      lockIcon.textContent  = '🔓';
+      lockTitle.textContent = 'উত্তর প্রকাশিত হয়েছে!';
+      lockDesc.textContent  = '৯ সেপ্টেম্বর ২০২৬, রাত ১০:০০-এর পরে উত্তর খোলা হয়েছে।';
+      document.querySelector('.countdown-display').style.background = 'rgba(255,255,255,0.15)';
+      revealAllAnswers();
+      clearInterval(timer);
+      return;
+    }
+
+    const hours   = Math.floor(diff / 3_600_000);
+    const minutes = Math.floor((diff % 3_600_000) / 60_000);
+    const seconds = Math.floor((diff % 60_000) / 1_000);
+
+    if (hours >= 24) {
+      const days = Math.floor(hours / 24);
+      const hrs  = hours % 24;
+      countdownEl.textContent = `${days}d ${pad(hrs)}:${pad(minutes)}:${pad(seconds)}`;
+    } else {
+      countdownEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+  }
+
+  updateCountdown();
+  const timer = setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
